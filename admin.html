@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضمان — لوحة التحكم</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+body{background:#14181F}
+.ad-wrap{max-inline-size:760px;margin:0 auto;padding:18px 14px 60px}
+.ad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;background:#1B2029;border:1px solid rgba(200,164,92,.22)}
+.ad-head h1{margin:0;font-size:18px;font-weight:900;color:#F2EDE4}
+.ad-card{margin-block-start:14px;padding:16px;border-radius:18px;background:#1B2029;border:1px solid rgba(200,164,92,.18)}
+.ad-card h2{margin:0 0 12px;font-size:16px;font-weight:800;color:#F2EDE4}
+label{display:block;margin:10px 0 6px;font-size:13px;color:#A9A294;font-weight:600}
+input,select,textarea{inline-size:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid #2C333E;background:#12161C;color:#F2EDE4;font:inherit;font-size:14px}
+textarea{min-height:80px}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:#C8A45C;color:#14181F;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ad-btn--ghost{background:transparent;border-color:#2C333E;color:#A9A294}
+.ad-btn--sm{min-height:36px;font-size:12.5px;padding:0 12px;border-radius:10px}
+.ad-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ad-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid #232A34;background:#171C24;margin-block-end:10px}
+.ad-thumb{inline-size:64px;block-size:64px;border-radius:10px;background:#20262F;flex:none;object-fit:cover;border:1px solid #2C333E}
+.ad-main{flex:1 1 auto;min-inline-size:0}
+.ad-name{font-size:14.5px;font-weight:800;color:#F2EDE4;margin:0 0 4px}
+.ad-meta{font-size:12px;color:#A9A294;margin:0}
+.ad-price{color:#C8A45C;font-weight:800}
+.ad-tabs{display:flex;gap:8px;margin-block-start:14px}
+.ad-tab{flex:1 1 0;min-height:42px;border-radius:12px;border:1px solid #2C333E;background:transparent;color:#A9A294;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.ad-tab[aria-selected="true"]{background:rgba(200,164,92,.14);border-color:rgba(200,164,92,.45);color:#C8A45C}
+.ad-hide{display:none}
+.ad-msg{margin-block-start:10px;font-size:13px;color:#C8A45C;min-block-size:18px}
+.ad-msg--bad{color:#E2A08C}
+.ad-wa{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:10px;background:rgba(200,164,92,.14);border:1px solid rgba(200,164,92,.4);color:#C8A45C;font-size:12.5px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="ad-wrap">
+
+  <div class="ad-head">
+    <h1>ضمان — لوحة التحكم</h1>
+    <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm ad-hide" id="ad-logout">خروج</button>
+  </div>
+
+  <section class="ad-card" id="ad-login">
+    <h2>تسجيل الدخول</h2>
+    <p class="ad-meta">بإيميل المحل وكلمة السر.</p>
+    <label for="ad-email">الإيميل</label>
+    <input type="email" id="ad-email" autocomplete="username" dir="ltr">
+    <label for="ad-pass">كلمة السر</label>
+    <input type="password" id="ad-pass" autocomplete="current-password" dir="ltr">
+    <div class="ad-row" style="margin-block-start:14px">
+      <button type="button" class="ad-btn" id="ad-login-btn">دخول</button>
+    </div>
+    <p class="ad-msg" id="ad-login-msg"></p>
+  </section>
+
+  <section id="ad-app" class="ad-hide">
+    <div class="ad-tabs" role="tablist">
+      <button type="button" class="ad-tab" id="ad-tab-products" aria-selected="true">المنتجات</button>
+      <button type="button" class="ad-tab" id="ad-tab-orders" aria-selected="false">الطلبات</button>
+    </div>
+
+    <div id="ad-pane-products">
+      <div class="ad-card">
+        <h2 id="ad-form-title">إضافة منتج</h2>
+        <input type="hidden" id="ad-id">
+        <label for="ad-name">الاسم</label>
+        <input type="text" id="ad-name">
+        <label for="ad-desc">الوصف</label>
+        <textarea id="ad-desc"></textarea>
+        <label for="ad-price">السعر (جنيه)</label>
+        <input type="number" id="ad-price" min="0" step="1" dir="ltr">
+        <label for="ad-cat">القسم</label>
+        <select id="ad-cat">
+          <option value="devices">موبايلات وأجهزة</option>
+          <option value="accessories">إكسسوارات</option>
+          <option value="property">عقارات</option>
+        </select>
+        <label for="ad-img">رابط الصورة (اختياري)</label>
+        <input type="text" id="ad-img" dir="ltr" placeholder="img/xxx.jpg">
+        <label for="ad-sort">الترتيب</label>
+        <input type="number" id="ad-sort" value="100" step="1" dir="ltr">
+        <label class="ad-row" style="align-items:center;gap:8px;color:#F2EDE4">
+          <input type="checkbox" id="ad-active" checked style="inline-size:20px;min-height:20px;flex:none"> ظاهر في الموقع
+        </label>
+        <div class="ad-row" style="margin-block-start:14px">
+          <button type="button" class="ad-btn" id="ad-save">حفظ</button>
+          <button type="button" class="ad-btn ad-btn--ghost" id="ad-reset">جديد</button>
+        </div>
+        <p class="ad-msg" id="ad-form-msg"></p>
+      </div>
+
+      <div class="ad-card">
+        <h2>المنتجات</h2>
+        <div id="ad-products"><p class="ad-meta">جاري التحميل…</p></div>
+      </div>
+    </div>
+
+    <div id="ad-pane-orders" class="ad-hide">
+      <div class="ad-card">
+        <h2>الطلبات</h2>
+        <div class="ad-row" style="margin-block-end:12px">
+          <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" id="ad-orders-refresh">تحديث</button>
+        </div>
+        <div id="ad-orders"><p class="ad-meta">جاري التحميل…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="ad-meta" style="margin-block-start:18px;text-align:center">
+    <a href="index.html" style="color:#A9A294">رجوع للموقع</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  var SB = 'https://tmedkagiismralxuxfvt.supabase.co';
+  var KEY = 'sb_publishable_tWDf8hJdy2Q1XmlJkTheg_5efqmk4p';
+  var TOKEN_KEY = 'zm_admin_token';
+  var STATUS = { new: 'جديد', confirmed: 'متأكد', shipped: 'اتشحن', delivered: 'اتسلم', cancelled: 'ملغي' };
+  var CATS = { devices: 'موبايلات وأجهزة', accessories: 'إكسسوارات', property: 'عقارات' };
+  var token = '';
+  var products = [];
+  var editing = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function money(v) { return String(v) + ' جنيه'; }
+
+  function req(method, path, body, auth, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open(method, SB + path, true);
+    xhr.setRequestHeader('apikey', KEY);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    if (auth) { xhr.setRequestHeader('Authorization', 'Bearer ' + token); }
+    if (body) { xhr.setRequestHeader('Prefer', 'return=representation'); }
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      var data = null;
+      try { data = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch (e) { data = null; }
+      cb(xhr.status, data);
+    };
+    xhr.send(body ? JSON.stringify(body) : null);
+  }
+
+  function login(email, pass) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', SB + '/auth/v1/token?grant_type=password', true);
+    xhr.setRequestHeader('apikey', KEY);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      var data = null;
+      try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+      if (xhr.status === 200 && data && data.access_token) {
+        token = data.access_token;
+        try { window.localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+        showApp();
+      } else {
+        var m = (data && (data.error_description || data.msg || data.message)) || 'بيانات الدخول غلط.';
+        $('ad-login-msg').className = 'ad-msg ad-msg--bad';
+        $('ad-login-msg').textContent = m;
+      }
+    };
+    xhr.send(JSON.stringify({ email: email, password: pass }));
+  }
+
+  function showApp() {
+    $('ad-login').className = 'ad-card ad-hide';
+    $('ad-app').className = '';
+    $('ad-logout').className = 'ad-btn ad-btn--ghost ad-btn--sm';
+    loadProducts();
+  }
+
+  function logout() {
+    token = '';
+    try { window.localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    $('ad-login').className = 'ad-card';
+    $('ad-app').className = 'ad-hide';
+    $('ad-logout').className = 'ad-btn ad-btn--ghost ad-btn--sm ad-hide';
+  }
+
+  function loadProducts() {
+    req('GET', '/rest/v1/products?select=*&order=sort_order.asc,id.asc', null, true, function (status, rows) {
+      if (status !== 200 || !rows) {
+        $('ad-products').innerHTML = '<p class="ad-msg ad-msg--bad">مش قادر أجيب المنتجات (' + status + ').</p>';
+        return;
+      }
+      products = rows;
+      renderProducts();
+    });
+  }
+
+  function renderProducts() {
+    if (!products.length) {
+      $('ad-products').innerHTML = '<p class="ad-meta">مفيش منتجات.</p>';
+      return;
+    }
+    var out = [];
+    for (var i = 0; i < products.length; i++) {
+      var p = products[i];
+      out.push('<div class="ad-item">');
+      if (p.image_url) { out.push('<img class="ad-thumb" src="' + esc(p.image_url) + '" alt="">'); }
+      out.push('<div class="ad-main">');
+      out.push('<p class="ad-name">' + esc(p.name) + '</p>');
+      out.push('<p class="ad-meta">' + esc(CATS[p.category] || p.category) + ' · <span class="ad-price">' + money(p.price) + '</span> · ' + (p.active ? 'ظاهر' : 'مخفي') + '</p>');
+      out.push('<div class="ad-row" style="margin-block-start:8px">');
+      out.push('<button type="button" class="ad-btn ad-btn--sm" data-edit="' + p.id + '">تعديل</button>');
+      out.push('<button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" data-hide="' + p.id + '">' + (p.active ? 'إخفاء' : 'إظهار') + '</button>');
+      out.push('<button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" data-del="' + p.id + '">حذف</button>');
+      out.push('</div></div></div>');
+    }
+    $('ad-products').innerHTML = out.join('');
+  }
+
+  function fillForm(p) {
+    editing = p ? p.id : null;
+    $('ad-form-title').textContent = p ? 'تعديل منتج' : 'إضافة منتج';
+    $('ad-name').value = p ? p.name : '';
+    $('ad-desc').value = p ? (p.description || '') : '';
+    $('ad-price').value = p ? p.price : '';
+    $('ad-cat').value = p ? (p.category || 'devices') : 'devices';
+    $('ad-img').value = p ? (p.image_url || '') : '';
+    $('ad-sort').value = p ? p.sort_order : 100;
+    $('ad-active').checked = p ? !!p.active : true;
+  }
+
+  function save() {
+    var body = {
+      name: $('ad-name').value,
+      description: $('ad-desc').value,
+      price: parseInt($('ad-price').value, 10) || 0,
+      category: $('ad-cat').value,
+      image_url: $('ad-img').value || null,
+      sort_order: parseInt($('ad-sort').value, 10) || 100,
+      active: $('ad-active').checked
+    };
+    if (!body.name) {
+      $('ad-form-msg').className = 'ad-msg ad-msg--bad';
+      $('ad-form-msg').textContent = 'اكتب اسم المنتج.';
+      return;
+    }
+    var done = function (status) {
+      if (status === 200 || status === 201 || status === 204) {
+        $('ad-form-msg').className = 'ad-msg';
+        $('ad-form-msg').textContent = 'اتحفظ.';
+        fillForm(null);
+        loadProducts();
+      } else {
+        $('ad-form-msg').className = 'ad-msg ad-msg--bad';
+        $('ad-form-msg').textContent = 'مش اتحفظ (' + status + ').';
+      }
+    };
+    if (editing) {
+      req('PATCH', '/rest/v1/products?id=eq.' + editing, body, true, function (s) { done(s); });
+    } else {
+      req('POST', '/rest/v1/products', body, true, function (s) { done(s); });
+    }
+  }
+
+  function toggle(id, active) {
+    req('PATCH', '/rest/v1/products?id=eq.' + id, { active: !active }, true, function () { loadProducts(); });
+  }
+
+  function del(id) {
+    if (!window.confirm('تحذف المنتج؟')) { return; }
+    req('DELETE', '/rest/v1/products?id=eq.' + id, null, true, function () { loadProducts(); });
+  }
+
+  function loadOrders() {
+    req('GET', '/rest/v1/orders?select=*&order=created_at.desc&limit=100', null, true, function (status, rows) {
+      if (status !== 200 || !rows) {
+        $('ad-orders').innerHTML = '<p class="ad-msg ad-msg--bad">مش قادر أجيب الطلبات (' + status + ').</p>';
+        return;
+      }
+      if (!rows.length) {
+        $('ad-orders').innerHTML = '<p class="ad-meta">مفيش طلبات لسه.</p>';
+        return;
+      }
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var o = rows[i];
+        var items = [];
+        try {
+          var its = typeof o.items === 'string' ? JSON.parse(o.items) : (o.items || []);
+          for (var k = 0; k < its.length; k++) {
+            items.push(esc(its[k].name || its[k].id) + ' ×' + (its[k].qty || 1));
+          }
+        } catch (e) {}
+        var phone = String(o.phone || '').replace(/[^0-9]/g, '');
+        if (phone.charAt(0) === '0') { phone = '2' + phone; }
+        var waText = 'طلب رقم ' + (o.id || '') + ' من ضمان';
+        out.push('<div class="ad-item">');
+        out.push('<div class="ad-main">');
+        out.push('<p class="ad-name">' + esc(o.customer_name) + ' · <span dir="ltr">' + esc(o.phone) + '</span></p>');
+        out.push('<p class="ad-meta">' + esc(o.governorate) + ' · ' + esc(o.address) + '</p>');
+        out.push('<p class="ad-meta">' + items.join('، ') + ' · الإجمالي <span class="ad-price">' + money(o.total) + '</span></p>');
+        if (o.notes) { out.push('<p class="ad-meta">ملاحظات: ' + esc(o.notes) + '</p>'); }
+        out.push('<div class="ad-row" style="margin-block-start:8px">');
+        out.push('<select data-status="' + o.id + '" style="max-inline-size:150px;min-height:36px">');
+        for (var s in STATUS) {
+          if (!STATUS.hasOwnProperty(s)) { continue; }
+          out.push('<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS[s] + '</option>');
+        }
+        out.push('</select>');
+        if (phone) {
+          out.push('<a class="ad-wa" href="https://wa.me/' + phone + '?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">واتساب</a>');
+        }
+        out.push('</div></div></div>');
+      }
+      $('ad-orders').innerHTML = out.join('');
+    });
+  }
+
+  function setStatus(id, status) {
+    req('PATCH', '/rest/v1/orders?id=eq.' + id, { status: status }, true, function () {});
+  }
+
+  function tab(which) {
+    var p = which === 'products';
+    $('ad-tab-products').setAttribute('aria-selected', p ? 'true' : 'false');
+    $('ad-tab-orders').setAttribute('aria-selected', p ? 'false' : 'true');
+    $('ad-pane-products').className = p ? '' : 'ad-hide';
+    $('ad-pane-orders').className = p ? 'ad-hide' : '';
+    if (!p) { loadOrders(); }
+  }
+
+  document.onclick = function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    if (t.id === 'ad-login-btn') { login($('ad-email').value, $('ad-pass').value); return; }
+    if (t.id === 'ad-logout') { logout(); return; }
+    if (t.id === 'ad-save') { save(); return; }
+    if (t.id === 'ad-reset') { fillForm(null); return; }
+    if (t.id === 'ad-tab-products') { tab('products'); return; }
+    if (t.id === 'ad-tab-orders') { tab('orders'); return; }
+    if (t.id === 'ad-orders-refresh') { loadOrders(); return; }
+    var id = t.getAttribute('data-edit');
+    if (id) {
+      for (var i = 0; i < products.length; i++) {
+        if (String(products[i].id) === String(id)) { fillForm(products[i]); break; }
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var hid = t.getAttribute('data-hide');
+    if (hid) {
+      for (var j = 0; j < products.length; j++) {
+        if (String(products[j].id) === String(hid)) { toggle(products[j].id, products[j].active); break; }
+      }
+      return;
+    }
+    var dl = t.getAttribute('data-del');
+    if (dl) { del(dl); return; }
+  };
+
+  document.onchange = function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var id = t.getAttribute('data-status');
+    if (id) { setStatus(id, t.value); }
+  };
+
+  try {
+    var saved = window.localStorage.getItem(TOKEN_KEY);
+    if (saved) { token = saved; showApp(); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
