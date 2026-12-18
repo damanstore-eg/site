@@ -1,0 +1,111 @@
+@font-face{font-family:"GT America";src:url("fonts/GT-America-Standard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("fonts/GT-America-Standard-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("fonts/GT-America-Standard-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+--ds-background-1:#fff;
+--ds-background-2:#fdfcfb;
+--ds-foreground-1:#4d3533;
+--ds-foreground-2:rgba(77,53,51,.7);
+--ds-foreground-3:rgba(77,53,51,.5);
+--ds-foreground-4:rgba(77,53,51,.2);
+--ds-foreground-5:rgba(77,53,51,.05);
+--ds-hairline:rgba(77,53,51,.1);
+--ds-muted:#f6f2ef;
+--ds-success:#73a89a;
+--ds-success-wash:rgba(115,168,154,.1);
+--ds-danger:#ed313e;
+--ds-white:var(--ds-background-1);
+--ds-page:var(--ds-background-2);
+--ds-raised:var(--ds-muted);
+--ds-ink:var(--ds-foreground-1);
+--ds-ink-2:var(--ds-foreground-2);
+--ds-ink-3:var(--ds-foreground-3);
+--ds-ink-4:var(--ds-foreground-4);
+--ds-teal:var(--ds-success);
+--ds-red:var(--ds-danger);
+--ds-shadow-control:0 1px 2px rgba(37,31,33,.05);
+--ds-font-text:"KMR Melange Grotesk","GT America",-apple-system,Helvetica Neue,Arial,sans-serif;
+--ds-font-display:"Aime",Georgia,serif;
+--file-font-scripts:"Noto Sans Hebrew","Noto Sans Arabic","Noto Naskh Arabic","Noto Sans Devanagari","Noto Sans Tamil","Noto Color Emoji";
+--file-font-text:var(--ds-font-text),var(--file-font-scripts);
+--file-font-display:var(--ds-font-display),var(--file-font-scripts);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--file-font-text);font-size:14px;font-weight:400;line-height:24px;letter-spacing:-0.01em;overflow-wrap:break-word;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.zm-page{display:flex;flex-direction:column;gap:48px;max-width:1040px;margin:0 auto;padding:24px}
+@media(min-width:768px){.zm-page{padding:36px}}
+
+/* --- header --- */
+.zm-top { display: grid; gap: 10px; padding-block-end: 16px; border-block-end: 1px solid var(--ds-hairline); }
+.zm-brandrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.zm-brand { margin: 0; font-family: var(--file-font-display); font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; color: var(--ds-ink); }
+.zm-tag { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ds-ink-2); }
+.zm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.zm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ds-hairline); border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.zm-chip--cart { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-white); }
+.zm-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ds-white); color: var(--ds-ink); font-size: 11px; font-weight: 600; }
+
+/* --- sections --- */
+.zm-lead { margin: 18px 0 0; font-size: 14px; line-height: 1.65; color: var(--ds-ink-2); }
+.zm-section { margin-block-start: 26px; }
+.zm-section + .zm-section { border-block-start: 1px solid var(--ds-hairline); padding-block-start: 20px; }
+.zm-h2 { margin: 0 0 12px; font-family: var(--file-font-display); font-size: 20px; line-height: 1.3; font-weight: 400; color: var(--ds-ink); }
+
+/* --- product cards --- */
+.zm-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.zm-card { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--ds-hairline); border-radius: 16px; background: var(--ds-white); }
+.zm-photo { flex: none; inline-size: 76px; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 6px; border-radius: 12px; background: var(--ds-raised); color: var(--ds-ink-3); text-align: center; }
+.zm-photo > span { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; font-size: 10px; line-height: 1.35; }
+.zm-photo--soon { background: transparent; border: 1px dashed var(--ds-ink-4); }
+.zm-body { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-inline-size: 0; }
+.zm-name { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--ds-ink); }
+.zm-line { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ds-ink-2); }
+.zm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-block-start: auto; padding-block-start: 6px; }
+.zm-row--end { justify-content: flex-start; margin-block-start: 0; }
+.zm-price { font-size: 15px; font-weight: 600; color: var(--ds-ink); }
+
+/* --- controls --- */
+.zm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--ds-shadow-control); }
+.zm-btn--primary { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-white); }
+.zm-btn--on { background: var(--ds-success-wash); border-color: var(--ds-teal); color: var(--ds-ink); }
+.zm-btn--ghost { background: transparent; box-shadow: none; color: var(--ds-ink-2); }
+.zm-btn--wide { inline-size: 100%; }
+
+/* --- cart bar on the shop page --- */
+.zm-cartbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-block-start: 24px; padding: 12px 14px; border: 1px solid var(--ds-hairline); border-radius: 16px; background: var(--ds-raised); font-size: 13.5px; color: var(--ds-ink); }
+
+/* --- cart lines --- */
+.zm-lines { border-block-start: 1px solid var(--ds-hairline); }
+.zm-line-item { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding-block: 12px; border-block-end: 1px solid var(--ds-hairline); }
+.zm-line-main { display: flex; flex-direction: column; gap: 3px; flex: 1 1 130px; min-inline-size: 0; }
+.zm-qty { display: flex; align-items: center; gap: 2px; }
+.zm-step { inline-size: 44px; block-size: 44px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-white); color: var(--ds-ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.zm-qtyval { min-inline-size: 28px; text-align: center; font-size: 14px; font-weight: 600; }
+.zm-linetotal { margin-inline-start: auto; font-size: 14px; font-weight: 600; }
+.zm-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 14px 4px; font-size: 14px; color: var(--ds-ink-2); }
+.zm-total b { font-size: 18px; font-weight: 600; color: var(--ds-ink); }
+
+/* --- form --- */
+.zm-form { display: grid; gap: 14px; max-inline-size: 560px; }
+.zm-field { display: grid; gap: 6px; }
+.zm-label { font-size: 13px; color: var(--ds-ink-2); }
+.zm-input { box-sizing: border-box; inline-size: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 15px; }
+.zm-input--area { min-height: 88px; resize: vertical; }
+.zm-input--bad { border-color: var(--ds-red); }
+.zm-input:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 1px; }
+.zm-err { font-size: 12.5px; color: var(--ds-red); }
+.zm-hint { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ds-ink-2); }
+.zm-sent { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-raised); }
+
+/* --- footer --- */
+.zm-footer { margin-block-start: 28px; padding-block-start: 16px; border-block-start: 1px solid var(--ds-hairline); font-size: 12.5px; line-height: 1.6; color: var(--ds-ink-2); }
+.zm-footer p { margin: 8px 0 0; }
+
+@media (min-width: 620px) {
+    .zm-grid { grid-template-columns: 1fr 1fr; }
+    .zm-brand { font-size: 32px; }
+    .zm-photo { inline-size: 88px; }
+}
