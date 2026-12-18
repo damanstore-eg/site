@@ -57,8 +57,9 @@ body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--file-font-t
 /* --- product cards --- */
 .zm-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .zm-card { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--ds-hairline); border-radius: 16px; background: var(--ds-white); }
-.zm-photo { flex: none; inline-size: 76px; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 6px; border-radius: 12px; background: var(--ds-raised); color: var(--ds-ink-3); text-align: center; }
+.zm-photo { flex: none; inline-size: 76px; align-self: stretch; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; padding: 8px 6px; border-radius: 12px; background: var(--ds-raised); color: var(--ds-ink-3); text-align: center; }
 .zm-photo > span { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; font-size: 10px; line-height: 1.35; }
+.zm-photo svg { flex: none; opacity: 0.9; }
 .zm-photo--soon { background: transparent; border: 1px dashed var(--ds-ink-4); }
 .zm-body { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-inline-size: 0; }
 .zm-name { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--ds-ink); }
@@ -116,3 +117,10 @@ body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--file-font-t
 .zm-alt { align-self: flex-start; font-size: 12px; line-height: 1.5; color: var(--ds-ink-2); text-decoration: underline; }
 .zm-cartbar[hidden] { display: none; }
 .zm-sent[hidden] { display: none; }
+
+.zm-summary { display: grid; gap: 6px; margin-block-start: 12px; padding-block-start: 12px; border-block-start: 1px solid var(--ds-hairline); font-size: 13.5px; color: var(--ds-ink-2); }
+.zm-summary > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.zm-summary b { color: var(--ds-ink); font-weight: 600; }
+.zm-summary .zm-summary-total { padding-block-start: 8px; border-block-start: 1px solid var(--ds-hairline); font-size: 15px; }
+.zm-select { box-sizing: border-box; inline-size: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-white); color: var(--ds-ink); font: inherit; font-size: 15px; }
+.zm-select--bad { border-color: var(--ds-red); }
