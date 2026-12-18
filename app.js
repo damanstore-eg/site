@@ -1,6 +1,46 @@
 (function () {
   'use strict';
 
+  /* ============================================================
+     أسعار الشحن — قيم مؤقتة (PLACEHOLDER)
+     دي أرقام مبدئية بس، لازم تتبدل بأسعار شركة الشحن الحقيقية.
+     كل محافظة ليها رقم واحد بالجنيه.
+     ============================================================ */
+  var SHIPPING = {
+    'القاهرة': 50,
+    'الجيزة': 50,
+    'القليوبية': 50,
+    'الإسكندرية': 60,
+    'الشرقية': 60,
+    'الدقهلية': 60,
+    'البحيرة': 60,
+    'المنوفية': 60,
+    'الغربية': 60,
+    'كفر الشيخ': 60,
+    'دمياط': 60,
+    'بورسعيد': 60,
+    'الإسماعيلية': 60,
+    'السويس': 60,
+    'بني سويف': 70,
+    'الفيوم': 70,
+    'المنيا': 75,
+    'أسيوط': 80,
+    'سوهاج': 80,
+    'قنا': 85,
+    'الأقصر': 85,
+    'أسوان': 90,
+    'البحر الأحمر': 90,
+    'مطروح': 90,
+    'شمال سيناء': 95,
+    'جنوب سيناء': 95,
+    'الوادي الجديد': 95
+  };
+
+  var GOVS = ['القاهرة', 'الجيزة', 'القليوبية', 'الإسكندرية', 'الشرقية', 'الدقهلية', 'البحيرة',
+    'المنوفية', 'الغربية', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء',
+    'جنوب سيناء', 'بني سويف', 'الفيوم', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان',
+    'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
+
   var WA_NUMBER = '201284553537';
   var SUPABASE_URL = 'https://tmedkagiismralxuxfvt.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_tWDf8hJdy72Q1XmlJkTheg_5efqmk4p';
@@ -27,7 +67,7 @@
     cart = JSON.parse(window.localStorage.getItem(CART_KEY) || '{}') || {};
   } catch (e) { cart = {}; }
 
-  var form = { name: '', phone: '', address: '', notes: '' };
+  var form = { name: '', phone: '', address: '', governorate: '', notes: '' };
   var errors = {};
 
   function saveCart() {
@@ -37,12 +77,6 @@
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function productById(id) {
-    for (var k = 0; k < products.length; k++) {
-      if (products[k].id === id) { return products[k]; }
-    }
-    return null;
-  }
   function lines() {
     var out = [];
     for (var k = 0; k < products.length; k++) {
@@ -51,10 +85,19 @@
     }
     return out;
   }
-  function total() {
+  function subtotal() {
     var l = lines(), s = 0;
     for (var k = 0; k < l.length; k++) { s += l[k].qty * l[k].item.price; }
     return s;
+  }
+  function shippingCost() {
+    if (!form.governorate) { return null; }
+    var v = SHIPPING[form.governorate];
+    return typeof v === 'number' ? v : null;
+  }
+  function grandTotal() {
+    var sh = shippingCost();
+    return subtotal() + (sh === null ? 0 : sh);
   }
   function count() {
     var l = lines(), s = 0;
@@ -77,15 +120,14 @@
   }
 
   function updateChrome() {
-    var badge = document.getElementById('zm-badge');
-    setText(badge, String(count()));
+    setText(document.getElementById('zm-badge'), String(count()));
 
     var bar = document.getElementById('zm-cartbar');
     var barText = document.getElementById('zm-cartbar-text');
     if (bar) {
       if (count() > 0) {
         bar.removeAttribute('hidden');
-        setText(barText, 'في السلة ' + count() + ' صنف — الإجمالي ' + money(total()));
+        setText(barText, 'في السلة ' + count() + ' صنف — إجمالي المنتجات ' + money(subtotal()));
       } else {
         bar.setAttribute('hidden', 'hidden');
       }
@@ -99,6 +141,21 @@
       setText(buttons[k], q > 0 ? 'في السلة (' + q + ')' : 'أضف للسلة');
       buttons[k].className = q > 0 ? 'zm-btn zm-btn--on' : 'zm-btn zm-btn--primary';
     }
+  }
+
+  function summaryHtml() {
+    var sh = shippingCost();
+    var out = [];
+    out.push('<div class="zm-summary" id="zm-summary">');
+    out.push('<div><span>إجمالي المنتجات</span><b>' + money(subtotal()) + '</b></div>');
+    if (sh === null) {
+      out.push('<div><span>الشحن</span><b>اختار المحافظة</b></div>');
+    } else {
+      out.push('<div><span>الشحن (' + esc(form.governorate) + ')</span><b>' + money(sh) + '</b></div>');
+    }
+    out.push('<div class="zm-summary-total"><span>الإجمالي الكلي</span><b>' + money(grandTotal()) + '</b></div>');
+    out.push('</div>');
+    return out.join('');
   }
 
   function linesHtml() {
@@ -117,7 +174,17 @@
       out.push('</div>');
     }
     out.push('</div>');
-    out.push('<div class="zm-total"><span>الإجمالي</span><b>' + money(total()) + '</b></div>');
+    out.push(summaryHtml());
+    return out.join('');
+  }
+
+  function govOptions() {
+    var out = ['<option value="">اختار المحافظة</option>'];
+    for (var k = 0; k < GOVS.length; k++) {
+      var g = GOVS[k];
+      var sel = form.governorate === g ? ' selected' : '';
+      out.push('<option value="' + esc(g) + '"' + sel + '>' + esc(g) + '</option>');
+    }
     return out.join('');
   }
 
@@ -134,6 +201,13 @@
     }
     return '<div class="zm-field"><label class="zm-label" for="' + id + '">' + label + '</label>' + control +
       '<span class="zm-err" data-err="' + key + '">' + (errors[key] || '') + '</span></div>';
+  }
+
+  function govFieldHtml() {
+    var cls = 'zm-select' + (errors.governorate ? ' zm-select--bad' : '');
+    return '<div class="zm-field"><label class="zm-label" for="zm-gov">المحافظة</label>' +
+      '<select id="zm-gov" class="' + cls + '" data-field="governorate">' + govOptions() + '</select>' +
+      '<span class="zm-err" data-err="governorate">' + (errors.governorate || '') + '</span></div>';
   }
 
   function cartHtml() {
@@ -153,9 +227,10 @@
     out.push(fieldHtml('zm-name', 'الاسم', 'name', form.name, false, false));
     out.push(fieldHtml('zm-phone', 'الموبايل', 'phone', form.phone, false, true));
     out.push(fieldHtml('zm-address', 'العنوان', 'address', form.address, false, false));
+    out.push(govFieldHtml());
     out.push(fieldHtml('zm-notes', 'ملاحظات (اختياري)', 'notes', form.notes, true, false));
     out.push('<button type="button" class="zm-btn zm-btn--primary zm-btn--wide" data-send="1">ابعت الطلب على واتساب</button>');
-    out.push('<p class="zm-hint">هنفتح واتساب على <bdi>01284553537</bdi> بالطلب كامل. ابعت الرسالة هناك وطلبك يوصلنا.</p>');
+    out.push('<p class="zm-hint">هنفتح واتساب على <bdi>01284553537</bdi> بالطلب كامل مع المحافظة والشحن. ابعت الرسالة هناك وطلبك يوصلنا.</p>');
     out.push('<div class="zm-sent" id="zm-sent" hidden><p class="zm-line">لو واتساب مفتحش، اضغط على الرابط ده:</p><a class="zm-btn" id="zm-sentlink" href="#" target="_blank" rel="noopener">افتح واتساب بالطلب</a></div>');
     out.push('</div></section>');
     return out.join('');
@@ -174,12 +249,22 @@
     updateChrome();
   }
 
+  function refreshSummary() {
+    var holder = document.getElementById('zm-summary');
+    if (!holder) { return; }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = summaryHtml();
+    var fresh = tmp.firstChild;
+    if (fresh) { holder.parentNode.replaceChild(fresh, holder); }
+  }
+
   function validate() {
     var next = {};
     if (form.name.replace(/\s/g, '').length < 2) { next.name = 'اكتب اسمك.'; }
     var digits = form.phone.replace(/[^0-9]/g, '');
     if (!/^01[0-9]{9}$/.test(digits)) { next.phone = 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01.'; }
     if (form.address.replace(/\s/g, '').length < 5) { next.address = 'اكتب العنوان بالتفصيل (الشارع والمنطقة).'; }
+    if (!form.governorate) { next.governorate = 'اختار المحافظة.'; }
     return next;
   }
 
@@ -197,15 +282,16 @@
 
   function send() {
     errors = validate();
-    var keys = ['name', 'phone', 'address'];
+    var keys = ['name', 'phone', 'address', 'governorate'];
     for (var k = 0; k < keys.length; k++) {
       var input = document.querySelector('[data-field="' + keys[k] + '"]');
       var err = document.querySelector('[data-err="' + keys[k] + '"]');
       if (input) {
+        var badClass = input.tagName === 'SELECT' ? 'zm-select--bad' : 'zm-input--bad';
         if (errors[keys[k]]) {
-          if (input.className.indexOf('zm-input--bad') < 0) { input.className += ' zm-input--bad'; }
+          if (input.className.indexOf(badClass) < 0) { input.className += ' ' + badClass; }
         } else {
-          input.className = input.className.replace(' zm-input--bad', '');
+          input.className = input.className.replace(' ' + badClass, '');
         }
       }
       setText(err, errors[keys[k]] || '');
@@ -216,12 +302,16 @@
       return;
     }
 
+    var sh = shippingCost();
+    if (sh === null) { sh = 0; }
+
     var parts = [];
     parts.push('طلب جديد من موقع ضمان');
     parts.push('');
     parts.push('الاسم: ' + form.name);
     parts.push('الموبايل: ' + form.phone);
     parts.push('العنوان: ' + form.address);
+    parts.push('المحافظة: ' + form.governorate);
     if (form.notes) { parts.push('ملاحظات: ' + form.notes); }
     parts.push('');
     parts.push('الطلب:');
@@ -230,7 +320,9 @@
       parts.push('• ' + l[j].qty + ' × ' + l[j].item.name + ' — ' + money(l[j].qty * l[j].item.price));
     }
     parts.push('');
-    parts.push('الإجمالي: ' + money(total()));
+    parts.push('إجمالي المنتجات: ' + money(subtotal()));
+    parts.push('الشحن (' + form.governorate + '): ' + money(sh));
+    parts.push('الإجمالي الكلي: ' + money(subtotal() + sh));
     parts.push('الدفع: كاش عند الاستلام');
 
     var items = [];
@@ -241,9 +333,11 @@
       customer_name: form.name,
       phone: form.phone,
       address: form.address,
+      governorate: form.governorate,
       notes: form.notes || null,
       items: items,
-      total: total(),
+      shipping: sh,
+      total: subtotal() + sh,
       status: 'new'
     });
 
@@ -302,11 +396,26 @@
     if (key) { form[key] = el.value; }
   };
 
+  document.onchange = function (ev) {
+    var el = ev.target || ev.srcElement;
+    if (!el || !el.getAttribute) { return; }
+    var key = el.getAttribute('data-field');
+    if (key === 'governorate') {
+      form.governorate = el.value;
+      var err = document.querySelector('[data-err="governorate"]');
+      if (el.value) {
+        el.className = el.className.replace(' zm-select--bad', '');
+        setText(err, '');
+      }
+      refreshSummary();
+    }
+  };
+
   document.onkeydown = function (ev) {
     if (!ev || ev.key !== 'Enter') { return; }
     var el = ev.target || ev.srcElement;
     if (!el || !el.getAttribute || !el.getAttribute('data-field')) { return; }
-    if (el.tagName === 'TEXTAREA') { return; }
+    if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') { return; }
     ev.preventDefault();
     send();
   };
