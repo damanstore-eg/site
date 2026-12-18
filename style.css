@@ -150,3 +150,20 @@ a{color:inherit}
   .zm-hero-title{font-size:76px}
   .zm-section{padding:22px 18px 24px}
 }
+
+/* ============ SEARCH + FILTER ============ */
+.zm-filter{margin:0 0 12px}
+.zm-search{inline-size:100%;box-sizing:border-box;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line-soft);background:#1B2029;color:var(--ink);font:inherit;font-size:14px}
+.zm-search::placeholder{color:#7E786C}
+.zm-fchips{display:flex;gap:8px;margin-block-start:10px;flex-wrap:wrap}
+.zm-fbtn{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-soft);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.zm-fbtn--on{background:rgba(200,164,92,.14);border-color:rgba(200,164,92,.45);color:var(--gold)}
+.zm-empty{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.zm-links{margin-block-start:10px;font-size:13px}
+.zm-links a{color:var(--muted);text-decoration:none;border-block-end:1px solid rgba(200,164,92,.35);padding-block-end:1px}
+
+/* ============ PHOTO TILES + SIMPLE PAGES ============ */
+.zm-tile--photo{padding:0;min-block-size:200px;background:#1D232C}
+.zm-photo{position:relative;z-index:1;display:block;inline-size:100%;block-size:200px;object-fit:cover}
+.zm-hero--page{padding-block-end:22px}
+.zm-hero-title--sm{font-size:30px;line-height:1.2}
