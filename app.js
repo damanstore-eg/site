@@ -425,5 +425,118 @@
     window.scrollTo(0, 0);
   };
 
+  /* ---------- كتالوج المنتجات من قاعدة البيانات + بحث وفلترة ---------- */
+  var filterCat = 'all';
+  var filterText = '';
+
+  function cardFromRow(p) {
+    var price = parseInt(p.price, 10) || 0;
+    var ask = waUrl('أنا عايز أسأل عن ' + p.name);
+    var out = [];
+    out.push('<article class="zm-card" data-product data-id="' + esc(String(p.id)) + '" data-name="' + esc(p.name) +
+      '" data-price="' + price + '" data-group="' + esc(p.category || 'devices') + '">');
+    if (p.image_url) {
+      out.push('<div class="zm-tile zm-tile--photo"><img class="zm-photo" src="' + esc(p.image_url) +
+        '" alt="' + esc(p.name) + '" loading="lazy"></div>');
+    } else {
+      out.push('<div class="zm-tile" aria-hidden="true"></div>');
+    }
+    out.push('<div class="zm-body">');
+    out.push('<h3 class="zm-name">' + esc(p.name) + '</h3>');
+    if (p.description) { out.push('<p class="zm-line">' + esc(p.description) + '</p>'); }
+    out.push('<div class="zm-row">');
+    out.push('<span class="zm-price">' + money(price) + '</span>');
+    out.push('<button type="button" class="zm-btn zm-btn--primary" data-add="' + esc(String(p.id)) + '">أضف للسلة</button>');
+    out.push('</div>');
+    out.push('<a class="zm-alt" href="' + ask + '" target="_blank" rel="noopener">اسأل على الواتساب</a>');
+    out.push('</div></article>');
+    return out.join('');
+  }
+
+  function applyCatalog(rows) {
+    var groups = { devices: [], accessories: [], property: [] };
+    var list = [];
+    for (var i = 0; i < rows.length; i++) {
+      var p = rows[i];
+      var g = p.category || 'devices';
+      if (!groups[g]) { groups[g] = []; }
+      groups[g].push(cardFromRow(p));
+      list.push({ id: String(p.id), name: p.name, price: parseInt(p.price, 10) || 0 });
+    }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = shopHtml;
+    var all = tmp.getElementsByTagName('div');
+    var grids = [];
+    for (var k = 0; k < all.length; k++) {
+      if (all[k].className === 'zm-grid') { grids.push(all[k]); }
+    }
+    if (grids[0]) { grids[0].innerHTML = (groups.devices || []).join(''); }
+    if (grids[1]) { grids[1].innerHTML = (groups.accessories || []).join(''); }
+    shopHtml = tmp.innerHTML;
+    products = list;
+    if (isCartRoute()) { render(); } else { render(); applyFilter(); }
+  }
+
+  function loadCatalog() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', SUPABASE_URL + '/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc', true);
+    xhr.setRequestHeader('apikey', SUPABASE_KEY);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + SUPABASE_KEY);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status !== 200) { return; }
+      var rows = null;
+      try { rows = JSON.parse(xhr.responseText); } catch (e) { rows = null; }
+      if (!rows || !rows.length) { return; }
+      applyCatalog(rows);
+    };
+    try { xhr.send(null); } catch (e) {}
+  }
+
+  function applyFilter() {
+    var cards = mainEl.getElementsByTagName('article');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (!c.getAttribute('data-id')) { continue; }
+      var g = c.getAttribute('data-group') || '';
+      var n = c.getAttribute('data-name') || '';
+      var okCat = (filterCat === 'all' || g === filterCat);
+      var okTxt = !filterText || n.indexOf(filterText) >= 0;
+      var ok = okCat && okTxt;
+      c.style.display = ok ? '' : 'none';
+      if (ok) { shown++; }
+    }
+    var empty = document.getElementById('zm-empty');
+    if (empty) { empty.style.display = shown ? 'none' : ''; }
+    var chips = document.querySelectorAll('[data-filter]');
+    for (var k = 0; k < chips.length; k++) {
+      var on = chips[k].getAttribute('data-filter') === filterCat;
+      chips[k].className = on ? 'zm-fbtn zm-fbtn--on' : 'zm-fbtn';
+      chips[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || t.id !== 'zm-q') { return; }
+    filterText = (t.value || '').replace(/^\s+|\s+$/g, '');
+    applyFilter();
+  }, false);
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    while (t && t !== document && !(t.getAttribute && t.getAttribute('data-filter') !== null)) {
+      t = t.parentNode;
+    }
+    if (!t || !t.getAttribute) { return; }
+    var f = t.getAttribute('data-filter');
+    if (f === null) { return; }
+    filterCat = f;
+    applyFilter();
+  }, false);
+
+
+  loadCatalog();
   render();
 })();
