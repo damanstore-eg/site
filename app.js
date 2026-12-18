@@ -43,7 +43,7 @@
 
   var WA_NUMBER = '201284553537';
   var SUPABASE_URL = 'https://tmedkagiismralxuxfvt.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_tWDf8hJdy72Q1XmlJkTheg_5efqmk4p';
+  var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtZWRrYWdpaXNtcmFseHV4ZnZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjI3MzksImV4cCI6MjExMzE5ODczOX0.G4MZWi0ntEgiHBYo4i43pasRYVex3tSqKvkPp8xrV4U';
   var CART_KEY = 'zaman-cart.v1';
 
   var mainEl = document.getElementById('zm-main');
