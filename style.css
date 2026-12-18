@@ -111,3 +111,8 @@ body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--file-font-t
 }
 
 .zm-sent[hidden]{display:none}
+
+/* fallback link per item, works without JavaScript */
+.zm-alt { align-self: flex-start; font-size: 12px; line-height: 1.5; color: var(--ds-ink-2); text-decoration: underline; }
+.zm-cartbar[hidden] { display: none; }
+.zm-sent[hidden] { display: none; }
