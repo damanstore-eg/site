@@ -2,6 +2,8 @@
     'use strict';
 
     var WA_NUMBER = '201284553537';
+    var SUPABASE_URL = 'https://tmedkagiismralxuxfvt.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_tWDf8hJdy72Q1XmlJkTheg_5efqmk4p';
     var PHONES = ['01284553537', '01004969999'];
     var CART_KEY = 'zaman-cart.v1';
 
@@ -248,6 +250,31 @@
 
         var url = waUrl(parts.join('\n'));
         sentUrl = url;
+
+        var order = {
+            customer_name: form.name.trim(),
+            phone: form.phone.trim(),
+            address: form.address.trim(),
+            notes: form.notes.trim() || null,
+            items: lines().map(function (l) {
+                return { id: l.item.id, name: l.item.name, qty: l.qty, price: l.item.price };
+            }),
+            total: total(),
+            status: 'new'
+        };
+        try {
+            fetch(SUPABASE_URL + '/rest/v1/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': 'Bearer ' + SUPABASE_KEY,
+                    'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify(order)
+            }).catch(function () {});
+        } catch (e) {}
+
         var link = document.getElementById('zm-sentlink');
         if (link) link.setAttribute('href', url);
         if (sent) sent.hidden = false;
