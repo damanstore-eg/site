@@ -109,3 +109,5 @@ body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--file-font-t
     .zm-brand { font-size: 32px; }
     .zm-photo { inline-size: 88px; }
 }
+
+.zm-sent[hidden]{display:none}
