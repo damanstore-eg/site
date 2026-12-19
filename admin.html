@@ -4,44 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ضمان — لوحة التحكم</title>
+<meta name="description" content="لوحة تحكم ضمان: إدارة المنتجات والطلبات.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/sans-reg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kufi-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=6">
-<style>
-body{background:#14181F}
-.ad-wrap{max-inline-size:760px;margin:0 auto;padding:18px 14px 60px}
-.ad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;background:#1B2029;border:1px solid rgba(200,164,92,.22)}
-.ad-head h1{margin:0;font-size:18px;font-weight:900;color:#F2EDE4}
-.ad-card{margin-block-start:14px;padding:16px;border-radius:18px;background:#1B2029;border:1px solid rgba(200,164,92,.18)}
-.ad-card h2{margin:0 0 12px;font-size:16px;font-weight:800;color:#F2EDE4}
-label{display:block;margin:10px 0 6px;font-size:13px;color:#A9A294;font-weight:600}
-input,select,textarea{inline-size:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid #2C333E;background:#12161C;color:#F2EDE4;font:inherit;font-size:14px}
-textarea{min-height:80px}
-.ad-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:#C8A45C;color:#14181F;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.ad-btn--ghost{background:transparent;border-color:#2C333E;color:#A9A294}
-.ad-btn--sm{min-height:36px;font-size:12.5px;padding:0 12px;border-radius:10px}
-.ad-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ad-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid #232A34;background:#171C24;margin-block-end:10px}
-.ad-thumb{inline-size:64px;block-size:64px;border-radius:10px;background:#20262F;flex:none;object-fit:cover;border:1px solid #2C333E}
-.ad-main{flex:1 1 auto;min-inline-size:0}
-.ad-name{font-size:14.5px;font-weight:800;color:#F2EDE4;margin:0 0 4px}
-.ad-meta{font-size:12px;color:#A9A294;margin:0}
-.ad-price{color:#C8A45C;font-weight:800}
-.ad-tabs{display:flex;gap:8px;margin-block-start:14px}
-.ad-tab{flex:1 1 0;min-height:42px;border-radius:12px;border:1px solid #2C333E;background:transparent;color:#A9A294;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.ad-tab[aria-selected="true"]{background:rgba(200,164,92,.14);border-color:rgba(200,164,92,.45);color:#C8A45C}
-.ad-hide{display:none}
-.ad-msg{margin-block-start:10px;font-size:13px;color:#C8A45C;min-block-size:18px}
-.ad-msg--bad{color:#E2A08C}
-.ad-wa{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:10px;background:rgba(200,164,92,.14);border:1px solid rgba(200,164,92,.4);color:#C8A45C;font-size:12.5px;font-weight:800;text-decoration:none}
-</style>
 </head>
 <body>
+  <header class="zm-head">
+    <div class="zm-wrap zm-head-in">
+      <a class="zm-brand" href="/" aria-label="ضمان — الرئيسية"><img class="zm-brand-img" src="img/brand-lockup.svg" alt="ضمان" width="90" height="38" decoding="async"></a>
+      <nav class="zm-nav" aria-label="أقسام الموقع">
+        <a href="">الرئيسية</a>
+        <a href="category/?cat=mobiles">موبايلات</a>
+        <a href="category/?cat=devices">أجهزة</a>
+        <a href="category/?cat=accessories">إكسسوارات</a>
+        <a href="category/?cat=property">عقارات</a>
+      </nav>
+      <div class="zm-head-act">
+        <a class="zm-tel" href="tel:01284553537"><bdi>01284553537</bdi></a>
+
+      </div>
+    </div>
+  </header>
+  <nav class="zm-navbar" aria-label="أقسام الموقع">
+    <div class="zm-wrap">
+      <a href="">الرئيسية</a>
+      <a href="category/?cat=mobiles">موبايلات</a>
+      <a href="category/?cat=devices">أجهزة</a>
+      <a href="category/?cat=accessories">إكسسوارات</a>
+      <a href="category/?cat=property">عقارات</a>
+    </div>
+  </nav>
 <div class="ad-wrap">
 
-  <div class="ad-head">
-    <h1>ضمان — لوحة التحكم</h1>
-    <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm ad-hide" id="ad-logout">خروج</button>
-  </div>
+  
 
   <section class="ad-card" id="ad-login">
     <h2>تسجيل الدخول</h2>
@@ -74,15 +74,19 @@ textarea{min-height:80px}
         <input type="number" id="ad-price" min="0" step="1" dir="ltr">
         <label for="ad-cat">القسم</label>
         <select id="ad-cat">
-          <option value="devices">موبايلات وأجهزة</option>
+          <option value="mobiles">موبايلات</option>
+          <option value="devices">أجهزة</option>
           <option value="accessories">إكسسوارات</option>
           <option value="property">عقارات</option>
         </select>
+        <label for="ad-sub">القسم الفرعي (اختياري)</label>
+        <input type="text" id="ad-sub" list="ad-sub-list" placeholder="جديد، مستعمل، كابلات…">
+        <datalist id="ad-sub-list"></datalist>
         <label for="ad-img">رابط الصورة (اختياري)</label>
         <input type="text" id="ad-img" dir="ltr" placeholder="img/xxx.jpg">
         <label for="ad-sort">الترتيب</label>
         <input type="number" id="ad-sort" value="100" step="1" dir="ltr">
-        <label class="ad-row" style="align-items:center;gap:8px;color:#F2EDE4">
+        <label class="ad-row" style="align-items:center;gap:8px;color:#0F1B3D">
           <input type="checkbox" id="ad-active" checked style="inline-size:20px;min-height:20px;flex:none"> ظاهر في الموقع
         </label>
         <div class="ad-row" style="margin-block-start:14px">
@@ -110,9 +114,40 @@ textarea{min-height:80px}
   </section>
 
   <p class="ad-meta" style="margin-block-start:18px;text-align:center">
-    <a href="index.html" style="color:#A9A294">رجوع للموقع</a>
+    <a href="index.html" >رجوع للموقع</a>
   </p>
 </div>
+  <footer class="zm-foot">
+    <div class="zm-wrap zm-foot-in">
+      <div class="zm-foot-brand">
+        <a class="zm-brand zm-brand--foot" href="/" aria-label="ضمان — الرئيسية"><img class="zm-brand-img" src="img/brand-lockup.svg" alt="ضمان" width="81" height="34" decoding="async"></a>
+        <p class="zm-foot-tag">أجهزة وموبايلات وإكسسوارات، وعقارات للإيجار.</p>
+        <p class="zm-foot-note">الدفع كاش عند الاستلام.</p>
+      </div>
+      <div class="zm-foot-col">
+        <h3>تسوق</h3>
+        <a href="category/?cat=mobiles">موبايلات</a>
+        <a href="category/?cat=devices">أجهزة</a>
+        <a href="category/?cat=accessories">إكسسوارات</a>
+        <a href="category/?cat=property">عقارات للإيجار</a>
+      </div>
+      <div class="zm-foot-col">
+        <h3>ضمان</h3>
+        <a href="about.html">عننا</a>
+        <a href="returns.html">الاستبدال والاسترجاع</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+      <div class="zm-foot-col">
+        <h3>كلمنا</h3>
+        <a href="tel:01284553537" dir="ltr"><bdi>01284553537</bdi></a>
+        <a href="https://wa.me/201284553537" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+    <div class="zm-wrap zm-foot-base">
+      <p>© ضمان — الأسعار بتتحدّث في المحل. الصور توضيحية.</p>
+      <a href="admin.html">لوحة التحكم</a>
+    </div>
+  </footer>
 
 <script>
 (function () {
@@ -120,7 +155,8 @@ textarea{min-height:80px}
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtZWRrYWdpaXNtcmFseHV4ZnZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjI3MzksImV4cCI6MjExMzE5ODczOX0.G4MZWi0ntEgiHBYo4i43pasRYVex3tSqKvkPp8xrV4U';
   var TOKEN_KEY = 'zm_admin_token';
   var STATUS = { new: 'جديد', confirmed: 'متأكد', shipped: 'اتشحن', delivered: 'اتسلم', cancelled: 'ملغي' };
-  var CATS = { devices: 'موبايلات وأجهزة', accessories: 'إكسسوارات', property: 'عقارات' };
+  var CATS = { mobiles: 'موبايلات', devices: 'أجهزة', accessories: 'إكسسوارات', property: 'عقارات' };
+  var SUBS = { mobiles: ['جديد', 'مستعمل'], accessories: ['كابلات', 'سماعات', 'ساعات', 'جرابات'], devices: [], property: [] };
   var token = '';
   var products = [];
   var editing = null;
@@ -204,6 +240,7 @@ textarea{min-height:80px}
       }
       products = rows;
       renderProducts();
+      fillSubList();
     });
   }
 
@@ -219,7 +256,7 @@ textarea{min-height:80px}
       if (p.image_url) { out.push('<img class="ad-thumb" src="' + esc(p.image_url) + '" alt="">'); }
       out.push('<div class="ad-main">');
       out.push('<p class="ad-name">' + esc(p.name) + '</p>');
-      out.push('<p class="ad-meta">' + esc(CATS[p.category] || p.category) + ' · <span class="ad-price">' + money(p.price) + '</span> · ' + (p.active ? 'ظاهر' : 'مخفي') + '</p>');
+      out.push('<p class="ad-meta">' + esc(CATS[p.category] || p.category) + (p.subcategory ? ' › ' + esc(p.subcategory) : '') + ' · <span class="ad-price">' + money(p.price) + '</span> · ' + (p.active ? 'ظاهر' : 'مخفي') + '</p>');
       out.push('<div class="ad-row" style="margin-block-start:8px">');
       out.push('<button type="button" class="ad-btn ad-btn--sm" data-edit="' + p.id + '">تعديل</button>');
       out.push('<button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" data-hide="' + p.id + '">' + (p.active ? 'إخفاء' : 'إظهار') + '</button>');
@@ -229,6 +266,24 @@ textarea{min-height:80px}
     $('ad-products').innerHTML = out.join('');
   }
 
+
+  function fillSubList() {
+    var cat = $('ad-cat').value;
+    var seen = {};
+    var out = [];
+    var base = SUBS[cat] || [];
+    for (var i = 0; i < base.length; i++) { if (!seen[base[i]]) { seen[base[i]] = 1; out.push(base[i]); } }
+    for (var j = 0; j < products.length; j++) {
+      var p = products[j];
+      if (p.category === cat && p.subcategory && !seen[p.subcategory]) { seen[p.subcategory] = 1; out.push(p.subcategory); }
+    }
+    var list = $('ad-sub-list');
+    if (!list) { return; }
+    var html = [];
+    for (var k = 0; k < out.length; k++) { html.push('<option value="' + esc(out[k]) + '"></option>'); }
+    list.innerHTML = html.join('');
+  }
+
   function fillForm(p) {
     editing = p ? p.id : null;
     $('ad-form-title').textContent = p ? 'تعديل منتج' : 'إضافة منتج';
@@ -236,6 +291,8 @@ textarea{min-height:80px}
     $('ad-desc').value = p ? (p.description || '') : '';
     $('ad-price').value = p ? p.price : '';
     $('ad-cat').value = p ? (p.category || 'devices') : 'devices';
+    $('ad-sub').value = p ? (p.subcategory || '') : '';
+    fillSubList();
     $('ad-img').value = p ? (p.image_url || '') : '';
     $('ad-sort').value = p ? p.sort_order : 100;
     $('ad-active').checked = p ? !!p.active : true;
@@ -247,6 +304,7 @@ textarea{min-height:80px}
       description: $('ad-desc').value,
       price: parseInt($('ad-price').value, 10) || 0,
       category: $('ad-cat').value,
+      subcategory: ($('ad-sub').value || '').replace(/^\s+|\s+$/g, '') || null,
       image_url: $('ad-img').value || null,
       sort_order: parseInt($('ad-sort').value, 10) || 100,
       active: $('ad-active').checked
@@ -374,6 +432,7 @@ textarea{min-height:80px}
   document.onchange = function (ev) {
     var t = ev.target;
     if (!t || !t.getAttribute) { return; }
+    if (t.id === 'ad-cat') { fillSubList(); return; }
     var id = t.getAttribute('data-status');
     if (id) { setStatus(id, t.value); }
   };
