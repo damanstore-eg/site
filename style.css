@@ -167,3 +167,5 @@ a{color:inherit}
 .zm-photo{position:relative;z-index:1;display:block;inline-size:100%;block-size:200px;object-fit:cover}
 .zm-hero--page{padding-block-end:22px}
 .zm-hero-title--sm{font-size:30px;line-height:1.2}
+
+.zm-shipnote{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
