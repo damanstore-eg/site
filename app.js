@@ -433,17 +433,20 @@
 
   /* ---------- كتالوج المنتجات من قاعدة البيانات + بحث وفلترة ---------- */
   var filterCat = 'all';
+  var filterSub = 'all';
   var filterText = '';
+  var SUBS = { mobiles: ['جديد', 'مستعمل'], accessories: ['كابلات', 'سماعات', 'ساعات', 'جرابات'], devices: [] };
 
   function cardFromRow(p) {
     var price = parseInt(p.price, 10) || 0;
     var ask = waUrl('أنا عايز أسأل عن ' + p.name);
     var out = [];
     out.push('<article class="zm-card" data-product data-id="' + esc(String(p.id)) + '" data-name="' + esc(p.name) +
-      '" data-price="' + price + '" data-group="' + esc(p.category || 'devices') + '">');
+      '" data-price="' + price + '" data-group="' + esc(p.category || 'devices') +
+      '" data-sub="' + esc(p.subcategory || '') + '">');
     if (p.image_url) {
       out.push('<div class="zm-tile zm-tile--photo"><img class="zm-photo" src="' + esc(p.image_url) +
-        '" alt="' + esc(p.name) + '" loading="lazy"></div>');
+        '" alt="' + esc(p.name) + '" width="600" height="600" loading="lazy" decoding="async"></div>');
     } else {
       out.push('<div class="zm-tile" aria-hidden="true"></div>');
     }
@@ -459,32 +462,46 @@
     return out.join('');
   }
 
+  function gridHtml(items) {
+    var out = [];
+    var seen = [];
+    for (var i = 0; i < items.length; i++) {
+      var sub = items[i].sub || '';
+      if (sub && !seen[sub]) {
+        seen[sub] = 1;
+        out.push('<h3 class="zm-subhead" data-subhead="' + esc(sub) + '">' + esc(sub) + '</h3>');
+      }
+      out.push(items[i].html);
+    }
+    return out.join('');
+  }
+
   function applyCatalog(rows) {
-    var groups = { devices: [], accessories: [], property: [] };
+    var cats = { mobiles: [], devices: [], accessories: [] };
     var list = [];
     for (var i = 0; i < rows.length; i++) {
       var p = rows[i];
       var g = p.category || 'devices';
-      if (!groups[g]) { groups[g] = []; }
-      groups[g].push(cardFromRow(p));
+      if (!cats[g]) { cats[g] = []; }
+      cats[g].push({ html: cardFromRow(p), sub: p.subcategory || '' });
       list.push({ id: String(p.id), name: p.name, price: parseInt(p.price, 10) || 0 });
+      if (p.subcategory && SUBS[g] && SUBS[g].indexOf(p.subcategory) < 0) { SUBS[g].push(p.subcategory); }
     }
-    var tmp = document.createElement('div');
-    tmp.innerHTML = shopHtml;
-    var all = tmp.getElementsByTagName('div');
-    var grids = [];
-    for (var k = 0; k < all.length; k++) {
-      if (all[k].className === 'zm-grid') { grids.push(all[k]); }
+    var grids = mainEl.querySelectorAll('[data-grid]');
+    for (var k = 0; k < grids.length; k++) {
+      var cat = grids[k].getAttribute('data-grid');
+      grids[k].innerHTML = gridHtml(cats[cat] || []);
     }
-    if (grids[0]) { grids[0].innerHTML = (groups.devices || []).join(''); }
-    if (grids[1]) { grids[1].innerHTML = (groups.accessories || []).join(''); }
-    shopHtml = tmp.innerHTML;
     products = list;
+    shopHtml = mainEl.innerHTML;
     if (isCartRoute()) { render(); } else { render(); applyFilter(); }
   }
 
   function loadCatalog() {
     var xhr = new XMLHttpRequest();
+    try { xhr.timeout = 3000; } catch (e) {}
+    xhr.ontimeout = function () {};
+    xhr.onerror = function () {};
     xhr.open('GET', SUPABASE_URL + '/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc', true);
     xhr.setRequestHeader('apikey', SUPABASE_KEY);
     xhr.setRequestHeader('Authorization', 'Bearer ' + SUPABASE_KEY);
@@ -499,6 +516,30 @@
     try { xhr.send(null); } catch (e) {}
   }
 
+  function renderSubchips() {
+    var box = document.getElementById('zm-subchips');
+    if (!box) { return; }
+    var subs = [];
+    if (filterCat !== 'all') {
+      var base = SUBS[filterCat] || [];
+      for (var i = 0; i < base.length; i++) { subs.push(base[i]); }
+      var cards = mainEl.getElementsByTagName('article');
+      for (var j = 0; j < cards.length; j++) {
+        if (cards[j].getAttribute('data-group') !== filterCat) { continue; }
+        var cs = cards[j].getAttribute('data-sub');
+        if (cs && subs.indexOf(cs) < 0) { subs.push(cs); }
+      }
+    }
+    if (!subs.length) { box.innerHTML = ''; box.hidden = true; return; }
+    var out = ['<button type="button" class="zm-fbtn' + (filterSub === 'all' ? ' zm-fbtn--on' : '') + '" data-subfilter="all">الكل</button>'];
+    for (var k = 0; k < subs.length; k++) {
+      out.push('<button type="button" class="zm-fbtn' + (filterSub === subs[k] ? ' zm-fbtn--on' : '') +
+        '" data-subfilter="' + esc(subs[k]) + '">' + esc(subs[k]) + '</button>');
+    }
+    box.innerHTML = out.join('');
+    box.hidden = false;
+  }
+
   function applyFilter() {
     var cards = mainEl.getElementsByTagName('article');
     var shown = 0;
@@ -506,21 +547,65 @@
       var c = cards[i];
       if (!c.getAttribute('data-id')) { continue; }
       var g = c.getAttribute('data-group') || '';
+      var sb = c.getAttribute('data-sub') || '';
       var n = c.getAttribute('data-name') || '';
       var okCat = (filterCat === 'all' || g === filterCat);
+      var okSub = (filterSub === 'all' || sb === filterSub);
       var okTxt = !filterText || n.indexOf(filterText) >= 0;
-      var ok = okCat && okTxt;
+      var ok = okCat && okSub && okTxt;
       c.style.display = ok ? '' : 'none';
       if (ok) { shown++; }
     }
-    var empty = document.getElementById('zm-empty');
-    if (empty) { empty.style.display = shown ? 'none' : ''; }
-    var chips = document.querySelectorAll('[data-filter]');
-    for (var k = 0; k < chips.length; k++) {
-      var on = chips[k].getAttribute('data-filter') === filterCat;
-      chips[k].className = on ? 'zm-fbtn zm-fbtn--on' : 'zm-fbtn';
-      chips[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+
+    /* sections follow the chosen category */
+    var secs = mainEl.getElementsByTagName('section');
+    for (var sI = 0; sI < secs.length; sI++) {
+      var cat = secs[sI].getAttribute('data-cat');
+      if (!cat) { continue; }
+      secs[sI].style.display = (filterCat === 'all' || filterCat === cat) ? '' : 'none';
     }
+
+    /* a subcategory heading only shows while it still has a visible card */
+    var grids = mainEl.querySelectorAll('.zm-grid');
+    for (var gI = 0; gI < grids.length; gI++) {
+      var kids = grids[gI].children;
+      var head = null;
+      var headHas = false;
+      for (var k = 0; k < kids.length; k++) {
+        var el = kids[k];
+        var cls = el.className || '';
+        if (cls.indexOf('zm-subhead') >= 0) {
+          if (head) { head.style.display = headHas ? '' : 'none'; }
+          head = el;
+          headHas = false;
+        } else if (el.style.display !== 'none') {
+          headHas = true;
+        }
+      }
+      if (head) { head.style.display = headHas ? '' : 'none'; }
+    }
+
+    /* "nothing here yet" lines */
+    var empties = mainEl.querySelectorAll('[data-cat-empty]');
+    for (var eI = 0; eI < empties.length; eI++) {
+      var ec = empties[eI].getAttribute('data-cat-empty');
+      var any = false;
+      for (var m = 0; m < cards.length; m++) {
+        if (cards[m].getAttribute('data-group') === ec) { any = true; break; }
+      }
+      empties[eI].style.display = any ? 'none' : '';
+    }
+
+    var empty = document.getElementById('zm-empty');
+    if (empty) { empty.style.display = (filterCat === 'all' && shown === 0) ? '' : 'none'; }
+
+    var chips = document.querySelectorAll('[data-filter]');
+    for (var cI = 0; cI < chips.length; cI++) {
+      var on = chips[cI].getAttribute('data-filter') === filterCat;
+      chips[cI].className = on ? 'zm-fbtn zm-fbtn--on' : 'zm-fbtn';
+      chips[cI].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    renderSubchips();
   }
 
   document.addEventListener('input', function (ev) {
@@ -532,17 +617,37 @@
 
   document.addEventListener('click', function (ev) {
     var t = ev.target;
-    while (t && t !== document && !(t.getAttribute && t.getAttribute('data-filter') !== null)) {
+    while (t && t !== document && !(t.getAttribute && (t.getAttribute('data-filter') !== null || t.getAttribute('data-subfilter') !== null))) {
       t = t.parentNode;
     }
     if (!t || !t.getAttribute) { return; }
+    var sub = t.getAttribute('data-subfilter');
+    if (sub !== null) {
+      filterSub = sub;
+      applyFilter();
+      return;
+    }
     var f = t.getAttribute('data-filter');
     if (f === null) { return; }
     filterCat = f;
+    filterSub = 'all';
     applyFilter();
   }, false);
 
 
+  /* deep links: ?cat=mobiles&sub=جديد */
+  (function () {
+    var qs = (window.location.search || '').replace(/^\?/, '').split('&');
+    for (var i = 0; i < qs.length; i++) {
+      var kv = qs[i].split('=');
+      var k = kv[0];
+      var v = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+      if (k === 'cat' && v) { filterCat = v; }
+      if (k === 'sub' && v) { filterSub = v; }
+    }
+  })();
+
   loadCatalog();
   render();
+  applyFilter();
 })();
