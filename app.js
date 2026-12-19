@@ -441,17 +441,20 @@
     var price = parseInt(p.price, 10) || 0;
     var ask = waUrl('أنا عايز أسأل عن ' + p.name);
     var out = [];
+    var url = '/product/?id=' + encodeURIComponent(String(p.id));
     out.push('<article class="zm-card" data-product data-id="' + esc(String(p.id)) + '" data-name="' + esc(p.name) +
       '" data-price="' + price + '" data-group="' + esc(p.category || 'devices') +
       '" data-sub="' + esc(p.subcategory || '') + '">');
+    out.push('<a class="zm-tile-link" href="' + url + '">');
     if (p.image_url) {
       out.push('<div class="zm-tile zm-tile--photo"><img class="zm-photo" src="' + esc(p.image_url) +
         '" alt="' + esc(p.name) + '" width="600" height="600" loading="lazy" decoding="async"></div>');
     } else {
       out.push('<div class="zm-tile" aria-hidden="true"></div>');
     }
+    out.push('</a>');
     out.push('<div class="zm-body">');
-    out.push('<h3 class="zm-name">' + esc(p.name) + '</h3>');
+    out.push('<h3 class="zm-name"><a href="' + url + '">' + esc(p.name) + '</a></h3>');
     if (p.description) { out.push('<p class="zm-line">' + esc(p.description) + '</p>'); }
     out.push('<div class="zm-row">');
     out.push('<span class="zm-price">' + money(price) + '</span>');
@@ -464,13 +467,7 @@
 
   function gridHtml(items) {
     var out = [];
-    var seen = [];
     for (var i = 0; i < items.length; i++) {
-      var sub = items[i].sub || '';
-      if (sub && !seen[sub]) {
-        seen[sub] = 1;
-        out.push('<h3 class="zm-subhead" data-subhead="' + esc(sub) + '">' + esc(sub) + '</h3>');
-      }
       out.push(items[i].html);
     }
     return out.join('');
