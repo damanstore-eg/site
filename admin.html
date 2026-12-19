@@ -185,8 +185,19 @@ textarea{min-height:80px}
     $('ad-logout').className = 'ad-btn ad-btn--ghost ad-btn--sm ad-hide';
   }
 
+  function expired() {
+    token = '';
+    try { window.localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    $('ad-app').className = 'ad-hide';
+    $('ad-logout').className = 'ad-btn ad-btn--ghost ad-btn--sm ad-hide';
+    $('ad-login').className = 'ad-card';
+    $('ad-login-msg').className = 'ad-msg ad-msg--bad';
+    $('ad-login-msg').textContent = 'انتهت الجلسة، سجّل دخول تاني.';
+  }
+
   function loadProducts() {
     req('GET', '/rest/v1/products?select=*&order=sort_order.asc,id.asc', null, true, function (status, rows) {
+      if (status === 401) { expired(); return; }
       if (status !== 200 || !rows) {
         $('ad-products').innerHTML = '<p class="ad-msg ad-msg--bad">مش قادر أجيب المنتجات (' + status + ').</p>';
         return;
@@ -274,6 +285,7 @@ textarea{min-height:80px}
 
   function loadOrders() {
     req('GET', '/rest/v1/orders?select=*&order=created_at.desc&limit=100', null, true, function (status, rows) {
+      if (status === 401) { expired(); return; }
       if (status !== 200 || !rows) {
         $('ad-orders').innerHTML = '<p class="ad-msg ad-msg--bad">مش قادر أجيب الطلبات (' + status + ').</p>';
         return;
